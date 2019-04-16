@@ -1,4 +1,4 @@
-Welcome to the IoTitan wiki.  IoTitan is a project for Sensing and Actuating IoT devices.
+**Welcome to the IoTitan wiki!  IoTitan is a project for Sensing and Actuating IoT devices.**
 
 The aim is to monitor many IoT sensors for better awareness of our surroundings.  Monitoring output should be available both locally and remotely.  The monitoring should also include some smarts such as alerting on anomalous readings as well as trend analysis.  
 
