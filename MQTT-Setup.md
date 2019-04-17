@@ -31,3 +31,23 @@ The processor should aggregate the sensor readings, and produce statistics every
 
 ## Bridge
 The “stats” topic should be bridged to the ThingSpeak cloud service.  Since stats are only published infrequently, it should be OK for the free tier.
+
+### ThingSpeak REST API
+I wrote a short Python script to publish data to ThingSpeak via its REST API.  Initially the script didn't work, and I was getting frustrated when the Python script did not execute all the code, but rather seemed to skip parts of functions.  To solve the issue I tried ensuring the code was correct:
+* ran pycodestyle to check code versus the pep8 style
+* since that didn't work I even resorted to installing an IDE!  I found PyCharm to be excellent for highlighting syntax, automatic code completion, and debugging.
+
+Finally I realised errors in my code were raising exceptions which I did not catch, so were instead handled by a wrapper library which [silently passed](https://stackoverflow.com/questions/52426852/paho-mqtt-python-client-no-exceptions-thrown-just-stops) them all!  That library was the Paho MQTT library.  In its defence, I should have implemented the "on_log" method to view exception messages caught by that library.
+
+Once exceptions were logged, all bugs were easy to fix.  To debug the REST API, a good test site is http://httpbin.org which you can send a HTTP POST and see what exactly was sent.
+
+The python script is called "mqtt_bridge_thingspeak.py" and using a systemd service file, stderr is logged to syslog.  To view syslog, run:
+
+``sudo journalctl --output=verbose -t "mqtt_bridge_thingspeak" | head -100``
+
+Both the SYSLOG_IDENTIFIER and _SYSTEMD_UNIT are set to "mqtt_bridge_thingspeak" in syslog.  Hence both options “-t” and “-u” should work to filter syslog messages.  To ensure services start in correct order, “After=mosquitto” was put into each of the MQTT processor service files.
+
+### MQTT Bridge to Thingspeak
+Initially I tried setting up an MQTT bridge to Thingspeak.  That would involve configuring the Mosquitto MQTT Broker on the Raspberry Pi to bridge with the Thingspeak MQTT Broker.  However, I couldn't get it to work because Thingspeak expects a certain topic structure with the APIKey included at the end, otherwise messages are rejected.  But Mosquitto does not support a complete mapping of topic structure required.  You can map branches, but not append the APIKey!  Some instructions [here](https://au.mathworks.com/help/thingspeak/use-desktop-mqtt-client-to-publish-to-a-channel.html) and [here](https://community.thingspeak.com/forum/thingspeak-api/mqtt-connection-to-thingspeak-from-local-mosquitto-broker-not-authorized/) were tried unsuccessfully.
+
+To fix these issues I could have generated topics from sensors specifically for ThingSpeak.  That seems wrong, because the viewer should not dictate the data format.  Hence I instead tried a different approach - using mqspeak from the mqopen project.  However, I couldn't get it to run and the project does not appear supported anymore.  Hence I decided to write the bridge myself using the Thingspeak REST API as described above.
