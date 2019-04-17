@@ -6,7 +6,7 @@ Unfortunately, the cloud service ThingSpeak enforces a very specific topic struc
 ![topic structure image](img/topic_structure_crop.png)
 
 # MQTT Implementation
-On Raspberry Pi.  Default configuration for initial test subscribing to all topics:
+As per the [architecture diagram](https://github.com/tadpoles/IoTitan), some software runs on the microcontroller, some the the Raspberry Pi and some in the Cloud.  We run the MQTT Broker on our Raspberry Pi.  The simple configuration for initial testing subscribes to all topics:
 
 ``mosquitto_sub -h localhost -v -t "#"``
 
