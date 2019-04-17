@@ -1,7 +1,7 @@
 # Setup Method for Microcontroller and Temperature Sensor
-The microcontroller runs ESPEasy firmware.  The firmware has inbuilt support for a number of sensors including single-pin-data temperature sensors.  It also supports a webserver for configuration and displaying sensor values.  The microcontroller has a wifi module for easy connection to our network.
+We want the microcontroller to run the ESPEasy firmware.  That firmware has inbuilt support for a number of sensors including single-pin-data temperature sensors.  It also supports a webserver for configuration and displaying sensor values.  The microcontroller has a wifi module for easy connection to our network.
 
-Steps:
+Setup steps:
 * Make a wiring diagram.  Do the wiring on a breadboard for testing.
 * Provide power to all components
 * Microcontroller board setup:
@@ -10,6 +10,7 @@ Steps:
   * Configure the default webserver.  Test availability from a different computer
   * Configure to read temp and humidity from the correct pins
   * Configure to display readings on a webpage
+Each of the steps are described below.
 
 ## Wiring Diagram
 See [this](https://randomnerdtutorials.com/esp8266-dht11dht22-temperature-and-humidity-web-server-with-arduino-ide/)  diagram.  Do we need pull up resistors? According to Adafruit [documentation](https://cdn-learn.adafruit.com/downloads/pdf/dht.pdf) we should.
@@ -28,7 +29,7 @@ I followed [these](https://www.letscontrolit.com/wiki/index.php/Basics:_Connecti
 FlashESP8266.exe -> load ESP_Easy_v2.0-20180316_normal_ESP8266_4096.bin
 Flash was successful.  Power off/on.
 
-Initially I intended to use the Arduino desktop app to flash espEasy firmware onto the microcontroller.  That way all the source code is available for modification, and then reflashing from the Arduino app.  Arduino instructions are [here](https://www.letscontrolit.com/wiki/index.php?title=Tutorial_Arduino_Firmware_Upload). Choose the board to be the WeMos D1 R1 since it is compatible with our duinotech wifi mini ESP8266 (according to [this project](https://diyodemag.com/projects/part_one_connecting_the_dots)).  However, there were too many compilation errors.  These are due to Arduino libraries requiring patching and hence are incompatible with espEasy.
+Initially I had hoped to use the Arduino desktop app to flash espEasy firmware onto the microcontroller.  Advantages are already being familiar with the Arduino desktop, and also the flexibility to modify firmware source code in Arduino desktop before reflashing onto the microcontroller.  Unfortunately I couldn't get that to work, hence why I just used the windows flash utility instead.  Arduino instructions are [here](https://www.letscontrolit.com/wiki/index.php?title=Tutorial_Arduino_Firmware_Upload). Choose the board to be the WeMos D1 R1 since it is compatible with our duinotech wifi mini ESP8266 (according to [this project](https://diyodemag.com/projects/part_one_connecting_the_dots)).  However, there were too many compilation errors.  These are probably due to standard Arduino libraries requiring patching and hence being incompatible with espEasy.
 
 ## ESP8266 Configuration
 Setup wifi using [these](https://www.letscontrolit.com/wiki/index.php?title=EasySetup) instructions.  Configured the webserver using [these](https://www.letscontrolit.com/wiki/index.php?title=ESP_Easy_web_interface) instructions.

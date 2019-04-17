@@ -8,9 +8,6 @@ WeMOS D1 mini.  Jaycar only had a duinotech wifi mini esp8266 main board so I pu
   * The DHT22 is an improved version with greater sensing range, higher accuracy, and precision to 1 decimal place.
 * **Infrared motion detector**
 * (proposed) light intensity for day/night detection
-* (proposed) sound for context detection
-* (proposed) EM (wifi/4G) for device detection, EM source detection, EM power
-* (proposed) Cyber for house computer network situational awareness
 
 ## Actuators
 * (proposed) open/close blinds
