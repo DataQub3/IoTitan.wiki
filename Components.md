@@ -3,10 +3,10 @@
 WeMOS D1 mini.  Jaycar only had a duinotech wifi mini esp8266 main board so I purchased that.  All the esp8266 modules appear equivalent.
 
 ## Sensors
-* **DHT11 Temperature and Humidity**
+* **DHT11 Temperature and Humidity**: [datasheet](doc/XC4520-DHT11-Temperature-and-Humidity-Sensor-Module.pdf)
   * Precision integer only.  Range 0-50 degrees, and 20-80% humidity.
   * The DHT22 is an improved version with greater sensing range, higher accuracy, and precision to 1 decimal place.
-* **Infrared motion detector**
+* **PIR XC-4444 Passive Infrared motion detector**: [datasheet](doc/XC4444-dataSheetMain.pdf)
 * (proposed) light intensity for day/night detection
 
 ## Actuators
