@@ -17,7 +17,7 @@ Access the configuration at http://<ip of microcontroller>/contollers.  Add a co
 
 ## Raspberry Pi
 * install Mosquitto MQTT and run the service
-* MQTT Logger: aim is to log all sensor readings to a file for later analysis.  It is run as a systemd service with output going to syslog.  Hence we get auto log rotation and time-stamped messages.
+* **MQTT Logger**: aim is to log all sensor readings to a file for later analysis.  It is run as a systemd service with output going to syslog.  Hence we get auto log rotation and time-stamped messages.
 
 ``
 cd; mkdir git; cd git 
@@ -32,14 +32,15 @@ The systemd script has stdout and stderr set to syslog as described [here](https
 
 ``sudo journalctl -u mqtt_logger``
 
-* MQTT Processor Statistics: aggregates sensor readings to produce statistics.  It is run periodically using cron.
+* **MQTT Processor Statistics**: aggregates sensor readings to produce statistics.  It is run periodically using cron.
 ``
 crontab -e
-# Add following line to user Pi's crontab to run the script every 5 minutes
+Add following line to user Pi's crontab to run the script every 5 minutes
 /5* * * * * *   /usr/bin/python3 /home/pi/git/IoTitan/mqtt_processor_stats.sh  
 ``
 
-* MQTT Bridge to Thingspeak via REST API: to bridge topics to the ThingSpeak cloud service we use a custom script which ensures the service is only used as per the free tier.
+* **MQTT Bridge to Thingspeak via REST API**: to bridge topics to the ThingSpeak cloud service we use a custom script which ensures the service is only used as per the free tier.
+
 ``
 cd git/IoTitan
 cp mqtt_bridge_thingspeak.service /etc/systemd/conf.d/
@@ -53,6 +54,7 @@ The systemd service output is logged to syslog.  To view syslog, run:
 
 Both the SYSLOG_IDENTIFIER and _SYSTEMD_UNIT are set to "mqtt_bridge_thingspeak" in syslog.  Hence both options “-t” and “-u” should work to filter syslog messages.  To ensure services start in correct order, “After=mosquitto” was put into each of the MQTT processor service files.
 
+## Background Info
 
 ### Debugging ThingSpeak REST API
 The script to publish data to ThingSpeak via its REST API initially didn't work. It did not execute all the code, but rather seemed to skip parts of functions.  To solve the issue I tried ensuring the code was correct:
