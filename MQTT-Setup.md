@@ -49,6 +49,10 @@ The systemd service output is logged to syslog.  To view syslog, run:
 
 Both the SYSLOG_IDENTIFIER and _SYSTEMD_UNIT are set to "mqtt_bridge_thingspeak" in syslog.  Hence both options “-t” and “-u” should work to filter syslog messages.  To ensure services start in correct order, “After=mosquitto” was put into each of the MQTT processor service files.
 
+## Cloud Service
+Sign up to the free tier of thingspeak.com.
+Configure a channel for receiving readings from IoTitan.  More information is [here](Cloud-Hosting:-ThingSpeak)
+
 ## Background Info
 
 ### Debugging ThingSpeak REST API
