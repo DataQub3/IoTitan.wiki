@@ -51,7 +51,7 @@ Both the SYSLOG_IDENTIFIER and _SYSTEMD_UNIT are set to "mqtt_bridge_thingspeak"
 
 ## Cloud Service
 Sign up to the free tier of thingspeak.com.
-Configure a channel for receiving readings from IoTitan.  More information is [here](Cloud-Hosting:-ThingSpeak)
+Configure a channel for receiving readings from IoTitan.  More information is [here](./Cloud-Hosting:-ThingSpeak)
 
 ## Background Info
 
