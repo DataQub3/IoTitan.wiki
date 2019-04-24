@@ -1,9 +1,8 @@
 # ThingSpeak Web Interface
-Decided to use ThingSpeak as a Cloud-based solution where we will send a subset of our data for viewing from anywhere on any device.
+ThingSpeak is used as a Cloud-based platform for viewing sensor readings from anywhere on any device.
 
-Each [ThingSpeak](https://thingspeak.com/channels/752701/private_show) user has their own channels for storing data.
-It was setup as per [these instructions](https://www.letscontrolit.com/wiki/index.php/EasyProtocols).
-On the free tier, data can only be sent to Thingspeak at a maximum rate of once every 15 seconds.  Instead I setup for much more infrequently (every 5 minutes).  Each user is given a write API key which they send with the data as a form of authorisation.
+Each [ThingSpeak](https://thingspeak.com/channels/752701/private_show) user has their own channels for storing data.  It was setup as per [these instructions](https://www.letscontrolit.com/wiki/index.php/EasyProtocols).
+On the free tier, data can only be sent to Thingspeak at a maximum rate of once every 15 seconds.  This setup uses a more conservative 5 minute update interval.  Each user is given a write API key which they send with the data as a form of authorisation.
 
 ![ThingSpeak screenshot](img/thingspeak_screenshot_edit.png)
 
