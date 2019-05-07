@@ -1,13 +1,13 @@
 # Quickstart Instructions for ESP8266 Microcontroller and DHT11/22 Temperature sensor direct to Thingspeak
 
 1. Connect ESP to DHT11 or DHT22 temperature and humidity sensor
-    1. 3.3V to +
+    1. 3.3V (on ESP) to + (on DHT22)
     2. GND to -
     3. D7 to data
-2. Power ESP with microUSB cable
-3. Flash with ESPEasy firmware
+2. Power ESP with microUSB cable connected to a Windows machine
+3. Flash ESP with ESPEasy firmware
     1. download [espEasy](https://github.com/letscontrolit/ESPEasy/releases?after=mega-20180319) v2.0 firmware, unzip
-    2. on a Windows machine, run FlashESP8266.exe to load ESP_Easy_v2.0-20180316_normal_ESP8266_4096.bin
+    2. on Windows machine, run FlashESP8266.exe to load ESP_Easy_v2.0-20180316_normal_ESP8266_4096.bin
     3. power ESP off/on
 4. Configure wifi
     1. ESP acts as an AccessPoint during this part of setup.  Connect to ESP using a phone or tablet.  Connect the phone to a wifi network named "ESP_Easy_0" using password "configesp"
