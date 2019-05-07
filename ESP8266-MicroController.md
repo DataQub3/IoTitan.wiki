@@ -1,22 +1,21 @@
 # Setup Method for Microcontroller and Temperature Sensor
-ESPEasy firmware on the microcontroller has inbuilt support for a number of sensors including single-pin-data temperature sensors.  It also runs a webserver for configuration.  The microcontroller has a wifi module for easy connection to networks.
+ESPEasy firmware on the microcontroller has inbuilt support for a number of sensors including single-pin-data temperature sensors.  It also runs a webserver for configuration.  The microcontroller has a wifi module for easy connection to networks, and hence it is hugely popular.
 
-Setup steps:
-* Wiring and power
-* Flash with ESPEasy firmware
-* Configure wifi
-* Configure webserver
-Each of the steps are described below.
+The following setup steps are described in sections below:
+1. Wiring and power
+2. Flash with ESPEasy firmware
+3. Configure wifi
+4. Configure webserver
 
 ## Wiring and Power
-See [this](https://randomnerdtutorials.com/esp8266-dht11dht22-temperature-and-humidity-web-server-with-arduino-ide/)  diagram.  According to Adafruit [documentation](https://cdn-learn.adafruit.com/downloads/pdf/dht.pdf) we should use a pull up resistor. Power is supplied via a micro USB cable.
+See [this](https://randomnerdtutorials.com/esp8266-dht11dht22-temperature-and-humidity-web-server-with-arduino-ide/)  diagram.  According to Adafruit [documentation](https://cdn-learn.adafruit.com/downloads/pdf/dht.pdf) we should also use a pull up resistor, however I have not done so. Power is supplied via a micro USB cable.
 
-Future TODO:
+Future possibility to enable battery operation:
 * Sleep mode could be useful to save power when running on batteries.
 * The esp8266 supports sleep mode.  
   * Need to wire up D0 to the reset pin, or else it will never wake up again
-  * the ESP8266 reboots to its initial state.  To save state before sleeping, publish something to a “momento” channel with the retain flag.  Then, upon reboot, read that value back.
-  * the DHT11 sensor still draws power when the ESP8266 is sleeping.  A solution is “power the peripherals through a PNP transistor or P-MOSFET and turn that transistor on using a GPIO pin on the node”.
+  * the ESP8266 reboots to a blank state without knowledge of previous sensor readings.  To save state before sleeping, publish something to a “momento” channel with the retain flag.  Then, upon reboot, read that value back.
+  * the temperature sensor still draws power when the ESP8266 is sleeping.  A possible solution from a forum is: “power the peripherals through a PNP transistor or P-MOSFET and turn that transistor on using a GPIO pin on the node”.
 
 ## ESP8266 Flash
 I followed [these](https://www.letscontrolit.com/wiki/index.php/Basics:_Connecting_and_flashing_the_ESP8266) instructions and downloaded a recent version of [espEasy](https://github.com/letscontrolit/ESPEasy/releases?after=mega-20180319) v2.0 firmware, and flashed using the Windows program supplied with the firmware.
