@@ -11,10 +11,11 @@ Access the configuration at http://\<ip of microcontroller\>/contollers.  Add a 
 * at http://\<ip of microcontroller\>/devices configure each device name to match the desired MQTT topic structure
 * ensure the "send to controller" option is ticked
 * set "delay" to desired frequency, e.g. 30 or 60 seconds.  This ensures readings are sent periodically.  For a switch such as a PIR detector, a reading is sent on switch state change in addition to periodically.
+* Note: IoTitan **assumes** each sensor sends readings periodically to enable statistics.  The above steps ensures this is so.
 
 
 ## Raspberry Pi
-* install Mosquitto MQTT and run the service
+* install the 3rd party Mosquitto MQTT software and run the service
 * **MQTT Logger**: aim is to log all sensor readings to a file for later analysis.  It is run as a systemd service with output going to syslog.  Hence we get auto log rotation and time-stamped messages.
 
 ```
@@ -36,9 +37,9 @@ crontab -e
 Add following line to user Pi's crontab to run the script every 5 minutes
 /5* * * * * *   /usr/bin/python3 /home/pi/git/IoTitan/mqtt_processor_stats.sh  
 ```
-Edit topics in mqtt_processor_stats.py as required.
+mqtt_processor_stats.py **assumes** each reading is numeric and hence publishes an average value for each topic from its input data. In the above example it is run every 5 minutes, so a 5 minute average is calculated.
 
-* **MQTT Bridge to Thingspeak via REST API**: to bridge topics to the ThingSpeak cloud service we use a custom script which ensures the service is only used as per the free tier.  Edit mqtt_bridge_thingspeak.py: set Thingspeak channel number and write API key.  Also set topics and update frequency.
+* **MQTT Bridge to Thingspeak via REST API**: to bridge topics to the ThingSpeak cloud service we use a custom script which ensures the service is only used as per the free tier.  You can edit mqtt_bridge_thingspeak.py to set the update frequency.  It is **mandatory** to edit the example configuration file "iotitan.conf.example" and save it under another name after entering your Thingspeak channel number, write API key, and a mapping from MQTT topics to Thingspeak fields.
 
 ```
 cd git/IoTitan
