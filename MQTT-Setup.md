@@ -2,12 +2,16 @@
 As per the [architecture diagram](https://github.com/DataQub3/IoTitan), the MQTT setup requires configuration of  the microcontroller, the Raspberry Pi and the Cloud service.
 
 ## Microcontroller
-Access the configuration at http://<ip of microcontroller>/contollers.  Add a controller with settings:
+Access the configuration at http://\<ip of microcontroller\>/contollers.  Add a controller with settings:
 * OpenHAB MQTT Protocol (since it is the closest option to Mosquitto MQTT)
 * IP address of the Raspberry Pi
 * port 1883
 * remove the forward slash from the start of the subscribe and publish formats
-At http://<ip of microcontroller>/ configure the name of the microcontroller and any devices to match the desired MQTT topic structure.
+* at http://\<ip of microcontroller\>/ configure the name of the microcontroller to match the desired MQTT topic structure
+* at http://\<ip of microcontroller\>/devices configure each device name to match the desired MQTT topic structure
+* ensure the "send to controller" option is ticked
+* set "delay" to desired frequency, e.g. 30 or 60 seconds.  This ensures readings are sent periodically.  For a switch such as a PIR detector, a reading is sent on switch state change in addition to periodically.
+
 
 ## Raspberry Pi
 * install Mosquitto MQTT and run the service
