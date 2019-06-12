@@ -49,6 +49,8 @@ The systemd service output is logged to syslog.  To view syslog, run:
 
 Both the SYSLOG_IDENTIFIER and _SYSTEMD_UNIT are set to "mqtt_bridge_thingspeak" in syslog.  Hence both options “-t” and “-u” should work to filter syslog messages.  To ensure services start in correct order, “After=mosquitto” was put into each of the MQTT processor service files.
 
+* **Multiple MQTT Bridges to Thingspeak**: a current limitation of Thingspeak is supporting only 8 readings per Thingspeak channel.  To send more than 8 readings you need more than one channel.  The IoTitan bridge "mqtt_bridge_thingspeak.py" in this project sends readings to a single channel.  So, the answer is to run multiple IoTitan bridges.  Each bridge has its own configuration file, e.g. run "python3 mqtt_bridge_thingspeak.py --config my.conf".  The file "my.conf" should define the MQTT topics to subscribe to.  This second bridge can be run as a service by creating the appropriate service file.
+
 ## Cloud Service
 Sign up to the free tier of thingspeak.com.
 Configure a channel for receiving readings from IoTitan.  More information is [here](./Cloud-Hosting:-ThingSpeak)
