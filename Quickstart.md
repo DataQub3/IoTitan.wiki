@@ -17,10 +17,10 @@
     1. use any web browser on your network to connect to the ESP, Type "http://address-of-ESP" into your browser address bar, e.g. http://192.168.1.15
     2. the web configuration page for the ESP should be displayed.
     3. On "Devices" page add a DHT11 (or DHT22) Temp and Humidity sensor; set 1st GPIO to D7; set delay = 30 seconds; select the enabled check box.
-    4. the temperature and humidity readings are shown on the page accessible on the network ashttp://address-of-ESP/devices :-)
+    4. the temperature and humidity readings are shown on the page accessible on the network as http://address-of-ESP/devices :-)
 6. Send readings ThingSpeak
     1. sending readings to a Cloud service such as Thingspeak means you can access the readings from anywhere, plot them, ...
     2. sign up at thingspeak.com, and get your channelID and writeAPI key
     3. configure ESP to use Thingspeak at http://address-of-ESP/controllers
-    4. protocol=Thingspeak; Locate controller=use hostname; hostname=api.thingspeak.com; APIKey/password=<your Thingspeak write API key>; enabled=checked
+    4. protocol=Thingspeak; Locate controller=use hostname; hostname=api.thingspeak.com; APIKey/password=\<your Thingspeak write API key\>; enabled=checked
     5. at thingspeak.com, go to "channel settings" tab and enable "Field 1" and "Field 2".  Then your temperature and humidity readings should start to populate a graph.
