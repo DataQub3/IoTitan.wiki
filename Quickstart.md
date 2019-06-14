@@ -14,7 +14,7 @@
     2. you phone should open a setup wizard screen to enable the ESP to connect to your real home Wifi network
     3. then connect to "ESP_Easy_0" one more time and it should print the address of the ESP to the screen, e.g. 192.168.1.15
 5. Configure webserver
-    1. use any web browser on your network to connect to the ESP, Type "http://address-of-ESP" into your browser address bar, e.g. http://192.168.1.15
+    1. use any web browser on your network to connect to the ESP, Type "http://address-of-ESP" into your browser address bar, e.g. http://192.168.1.15 (if the connection times out, try restarting the ESP again)
     2. the web configuration page for the ESP should be displayed.
     3. On "Devices" page add a DHT11 (or DHT22) Temp and Humidity sensor; set 1st GPIO to D7; set delay = 30 seconds; select the enabled check box.
     4. the temperature and humidity readings are shown on the page accessible on the network as http://address-of-ESP/devices :-)
